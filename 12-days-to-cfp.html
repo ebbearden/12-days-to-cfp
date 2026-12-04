@@ -536,7 +536,7 @@
 
   /* ---------- state shared across functions ---------- */
   var root, section, statusEl, liveEl, ov, flip, front, fart, backwrap, back, closeBtn;
-  var activeDay = null, busy = false, wantClose = false, anims = [], prevOverflow = '', msgTimer = 0;
+  var activeDay = null, busy = false, wantClose = false, openedAt = 0, prevOverflow = '', msgTimer = 0;
   var framed = false;
   try { framed = window.self !== window.top; } catch (e) { framed = true; }
 
@@ -701,7 +701,8 @@
     document.body.appendChild(host);
 
     // any tap or click that is not on the card itself closes it
-    ov.addEventListener('click', function (e) { if (!flip.contains(e.target)) closeDay(); });
+    // (except the second half of a double-tap on the card that opened it)
+    ov.addEventListener('click', function (e) { if (!flip.contains(e.target) && Date.now() - openedAt > 350) closeDay(); });
     bd.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
     closeBtn.addEventListener('click', closeDay);
     ov.addEventListener('keydown', function (e) {
@@ -808,12 +809,19 @@
     };
   }
   function run(frames, opts, done) {
-    anims = [flip.animate(frames.flip, opts), front.animate(frames.front, opts), backwrap.animate(frames.back, opts)];
-    anims[0].onfinish = function () {
+    var mine = [flip.animate(frames.flip, opts), front.animate(frames.front, opts), backwrap.animate(frames.back, opts)];
+    var over = false;
+    // done() may start the next flip (a close asked for mid-open), so only ever clean up THIS flip's animations
+    var end = function () {
+      if (over) return;
+      over = true;
+      clearTimeout(guard);
       done();
-      anims.forEach(function (a) { a.cancel(); });
-      anims = [];
+      mine.forEach(function (a) { a.cancel(); });
     };
+    mine[0].onfinish = end;
+    // safety net: if the browser never reports the flip as finished (a background tab, a cancelled animation), finish anyway
+    var guard = setTimeout(end, (opts.duration || 0) + 500);
   }
 
   function placeInFrame(cardRect) {
@@ -830,6 +838,7 @@
   function openDay(d) {
     if (activeDay || busy) return;
     activeDay = d;
+    openedAt = Date.now();
     fill(d);
     // a card with its own sound pauses the music; it picks back up when the card closes
     music.video = !!(d.media && d.media.src && /^(video|youtube|vimeo|embed)$/.test(d.media.type || '') && !d.media.autoplay);
