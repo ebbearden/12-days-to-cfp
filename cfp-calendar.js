@@ -43,6 +43,10 @@
     //   'snow' = snowy top edge and snowdrifts along the bottom that melt into a WHITE page
     //   'none' = plain straight edges (use on a dark page)
     edge: 'snow',
+    // What sits along the bottom when edge is 'snow':
+    //   'mountains' = the illustrated Wasatch range (Y Mountain included) standing on the white page
+    //   'drifts'    = rolling snow piles
+    bottom: 'mountains',
 
     // Optional background music. Leave src '' for no music (the button is hidden).
     // Browsers never start sound on their own, so music is always OFF until a fan taps the Music button.
@@ -225,6 +229,9 @@
   // Snow hanging from the top edge (with a couple of drips), and two layers of drifts for the bottom. Each tile repeats seamlessly.
   var TILE_CAP = tile(600, 70, 'M0 0H600V30C570 30 560 48 530 46C505 44 500 26 470 28C450 29 448 60 430 60C412 60 414 30 390 28C350 25 340 44 300 42C270 40 262 22 230 24C205 26 204 52 188 52C172 52 174 28 150 26C110 22 100 40 60 38C35 37 25 30 0 30Z');
   var TILE_DRIFT = tile(600, 70, 'M0 70V34C40 34 70 14 130 16C190 18 210 40 270 40C330 40 350 20 420 20C490 20 520 34 600 34V70Z');
+  // The illustrated mountains behind campus (supplied artwork), and a low line of snow for them to stand in.
+  var TILE_MTN = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 732.02 69.02" preserveAspectRatio="none"><polygon fill="#003fa2" stroke="#003fa2" stroke-miterlimit="10" stroke-width="6.5" points="598.45 26.99 584.81 32.59 518.95 20.94 516.13 22.46 508.46 20.34 502.14 23.81 481.56 17.83 478.56 19.59 430.51 11.18 423.01 16.01 413.44 13.62 385.52 18.78 369.77 14.95 358 21.83 342.29 17.06 255.84 65.76 712.38 65.76 598.45 26.99"/><path fill="#fff" d="M481.34,22.39l2.55-2.55,19.4,7.65,4.87-5.47,10.2,7.39.81-7.09,67.68,20.24,11.82-13.22,113.71,36.42-113.93-38.77-13.64,5.6-65.86-11.65-2.82,1.52-7.67-2.12-6.32,3.47-20.58-5.98-3,1.76-48.05-8.41h0l-7.5,4.83-9.57-2.39-27.92,5.16-15.75-3.83-11.77,6.88-15.71-4.77-86.45,48.7,89.92-44.85,14.41,6.36,9.53-10.35,22.63,15.17-8.53-9.03,27.04-6.88,16.74,7.1,7.73-8.06L481.34,22.39Z"/><polygon fill="#003fa2" stroke="#003fa2" stroke-miterlimit="10" stroke-width="6.5" points="308.6 18.32 305.06 19.46 279.12 7.91 272.62 10.64 264.49 7.91 256.52 11.19 243.87 7.24 236.97 9.99 206.86 4.58 199.46 7.64 186.91 3.47 171.26 10.17 168.95 8.35 155.81 13.58 152.83 11.61 105.75 31.5 100.07 29.03 15.62 65.76 373.1 65.76 308.6 18.32"/><path fill="#fff" d="M185.58,9.09l9.08,8.98,12.53-11.53,11.52,9.42,1.89-6.87,13.3,6.87,8.42-6.31,14.45,7.2,7.27-6.87,7.1,3.43,7.98-3.65,25.26,14.74,3.33-3.55,65.39,44.81-64.5-47.44-3.54,1.14-25.94-11.55-6.5,2.73-8.13-2.73-7.97,3.28-12.65-3.95-6.9,2.75-30.11-5.41-7.4,3.06-12.55-4.17h0l-15.65,6.7-2.31-1.82-13.14,5.23-2.98-1.97-47.08,19.89-5.68-2.47L15.62,65.76l84.69-32.8,5.62,8.71,45.73-27.7,4.99,6.87,10.09-8.31.66,13.74"/><polygon fill="#003fa2" stroke="#003fa2" stroke-miterlimit="10" stroke-width="6.5" points="656.82 65.49 556.19 20.99 519.33 41.15 514.66 37.36 505.65 39.48 477.13 26.9 448.59 37.39 433.39 27.4 420.33 29.32 412.41 27.4 354.97 65.76 656.82 65.49"/><polygon fill="#fff" points="556.19 23.65 656.82 65.49 556.19 20.99 556.19 20.99 519.33 41.15 514.66 37.36 505.65 39.48 477.13 23.92 448.59 37.39 433.39 27.4 420.33 29.32 412.41 27.4 354.97 65.76 413.28 30.43 418.6 32.67 434.42 30.59 472.92 56.01 455.41 39.98 477.43 28.08 503.43 44.19 512.15 40.2 532.67 56.86 531.71 45.64 556.19 23.65"/><polygon fill="#003fa2" stroke="#003fa2" stroke-miterlimit="10" stroke-width="6.5" points="363.79 48.06 354.92 31.97 320.04 40.46 303.35 30.74 274.31 45.29 262.42 40.49 126.41 65.76 392.46 65.76 363.79 48.06"/><path fill="#fff" d="M316.01,42.07l-13.3,9.47,48.17-16.07,11.87,17.8,29.71,12.49-28.67-17.7-8.87-16.09-34.88,8.49-16.69-9.72h0l-29.04,14.55-11.89-4.8-136.01,25.27,132.13-19.21,18.84,3.22,25.9-17.18L316.01,42.07Z"/><polygon fill="#fff" points="447.34 46.87 448.15 46.71 447.77 44.73 443.59 45.53 443.97 47.48 444.67 47.35 443.81 50.43 441.87 47.88 442.58 47.75 442.2 45.8 438.03 46.6 438.41 48.58 439.21 48.42 442.82 52.83 443.39 55.8 442.51 55.97 442.9 57.98 447.45 57.11 447.07 55.09 446.19 55.26 445.62 52.3 447.34 46.87"/></svg>') + '")';
+  var TILE_GROUND = tile(600, 20, 'M0 20V11C60 11 90 4 160 5C240 6 270 13 340 12C420 11 450 5 520 6C560 7 580 11 600 11V20Z');
   var TILE_DRIFT_BACK = tile(440, 70, 'M0 70V30C50 30 80 6 150 8C230 10 250 36 320 30C370 26 400 30 440 30V70Z', 0.38);
 
   var CSS = `
@@ -232,7 +239,7 @@
 *,*::before,*::after{box-sizing:border-box}
 
 /* ---------- section ---------- */
-.cfp{--pt:26px;--px:14px;--pb:34px;--cap:0px;--drift:0px;position:relative;isolation:isolate;overflow:hidden;min-height:var(--cfp-min-height,0);
+.cfp{--pt:26px;--px:14px;--pb:34px;--cap:0px;--drift:0px;--mw:1.5;position:relative;isolation:isolate;overflow:hidden;min-height:var(--cfp-min-height,0);
   padding:calc(var(--pt) + var(--cap)) var(--px) calc(var(--pb) + var(--drift));
   color:#fff;font-family:${F_BODY};font-size:16px;font-weight:400;line-height:1.45;letter-spacing:normal;text-align:center;text-transform:none;
   -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
@@ -246,6 +253,10 @@
 .cap{top:-1px;z-index:2;height:var(--cap);background-image:${TILE_CAP};background-position:40% 0;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
 .drift{bottom:-1px;z-index:2;height:var(--drift);background-image:${TILE_DRIFT};background-position:30% 0;filter:drop-shadow(0 -3px 6px rgba(0,0,0,.16))}
 .drift--back{z-index:1;height:calc(var(--drift)*1.35);background-image:${TILE_DRIFT_BACK};background-position:70% 0;filter:none}
+/* mountains instead of drifts: wider than the screen on phones (so the Y stays readable), full width from tablets up */
+.cfp.has-edge.has-mtn{--drift:calc(var(--mw)*9.43cqi)}
+.mtn{position:absolute;bottom:-1px;left:calc((1 - var(--mw))*60%);z-index:1;width:calc(var(--mw)*100%);aspect-ratio:732.02 / 69.02;pointer-events:none;background:${TILE_MTN} no-repeat 50% 100% / 100% 100%}
+.ground{position:absolute;left:0;right:0;bottom:-1px;z-index:2;height:calc(var(--drift)*.15);min-height:8px;pointer-events:none;background:${TILE_GROUND} repeat-x 35% 0 / auto 100%;clip-path:inset(1.5px 0 0 0)}
 .has-edge .lights{top:calc(var(--cap)*.38)}
 
 /* string lights */
@@ -349,7 +360,7 @@
 @keyframes shake{20%{transform:translateX(-4px) rotate(-1deg)}40%{transform:translateX(4px) rotate(1deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 
 @container cfp (min-width:560px){
-  .cfp{--pt:34px;--px:24px;--pb:44px}
+  .cfp{--pt:34px;--px:24px;--pb:44px;--mw:1.25}
   .cfp.has-edge{--cap:52px;--drift:66px}
   .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .title{font-size:clamp(62px,10cqi,108px)}
@@ -358,7 +369,7 @@
   .cell--gd .card{aspect-ratio:16 / 4.6}
 }
 @container cfp (min-width:900px){
-  .cfp{--pt:40px;--px:32px;--pb:56px}
+  .cfp{--pt:40px;--px:32px;--pb:56px;--mw:1}
   .cfp.has-edge{--cap:60px;--drift:78px}
   .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
   .cell--gd{--u:1.9px}
@@ -610,10 +621,11 @@
     var canvas = CONFIG.snow && !reduceMotion ? h('canvas', { class: 'snow', 'aria-hidden': 'true' }) : null;
 
     var edged = CONFIG.edge === 'snow';
-    section = h('section', { class: 'cfp' + (edged ? ' has-edge' : ''), 'aria-label': titleText }, [
+    var mtn = edged && CONFIG.bottom === 'mountains';
+    section = h('section', { class: 'cfp' + (edged ? ' has-edge' : '') + (mtn ? ' has-mtn' : ''), 'aria-label': titleText }, [
       edged ? h('div', { class: 'cap', 'aria-hidden': 'true' }) : null,
-      edged ? h('div', { class: 'drift drift--back', 'aria-hidden': 'true' }) : null,
-      edged ? h('div', { class: 'drift', 'aria-hidden': 'true' }) : null,
+      edged ? h('div', { class: mtn ? 'mtn' : 'drift drift--back', 'aria-hidden': 'true' }) : null,
+      edged ? h('div', { class: mtn ? 'ground' : 'drift', 'aria-hidden': 'true' }) : null,
       lights,
       h('header', { class: 'hd' }, [
         CONFIG.eyebrow ? h('p', { class: 'eyebrow', text: CONFIG.eyebrow }) : null,
