@@ -1,0 +1,12 @@
+<!-- 12 Days to CFP: OPTIONAL helper for the Iframe Embed.
+     Paste into a "Custom Script" element on the SAME page as the iframe.
+     It sizes the calendar's iframe to fit its content at every screen width, so nothing is cut off and there is no inner scrollbar. -->
+<script>
+window.addEventListener('message', function (e) {
+  if (!e.data || e.data.type !== 'cfp12:height' || !(e.data.height > 0)) return;
+  var frames = document.getElementsByTagName('iframe');
+  for (var i = 0; i < frames.length; i++) {
+    if (frames[i].contentWindow === e.source) frames[i].style.height = Math.ceil(e.data.height) + 'px';
+  }
+});
+</script>
