@@ -700,7 +700,8 @@
     r.appendChild(ov);
     document.body.appendChild(host);
 
-    bd.addEventListener('click', closeDay);
+    // any tap or click that is not on the card itself closes it
+    ov.addEventListener('click', function (e) { if (!flip.contains(e.target)) closeDay(); });
     bd.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
     closeBtn.addEventListener('click', closeDay);
     ov.addEventListener('keydown', function (e) {
@@ -714,6 +715,20 @@
     document.addEventListener('keydown', function (e) {
       if (activeDay && (e.key === 'Escape' || e.key === 'Esc')) closeDay();
     });
+    if (framed) {
+      // A tap on the host page around the iframe never reaches this document. Two ways to hear about it:
+      // this frame losing focus, and a message from the optional helper script on the host page.
+      window.addEventListener('blur', function () {
+        setTimeout(function () {
+          if (!activeDay || document.hidden) return;                 // switching tabs is not a tap outside
+          if (r.activeElement && r.activeElement.tagName === 'IFRAME') return; // focus went into the card's own video player
+          closeDay();
+        }, 150);
+      });
+      window.addEventListener('message', function (e) {
+        if (e.source === window.parent && e.data && e.data.type === 'cfp12:close') closeDay();
+      });
+    }
   }
 
   function ytId(src) {
@@ -852,7 +867,7 @@
       back.innerHTML = '';
       document.documentElement.style.overflow = prevOverflow;
       d.card.classList.remove('is-lifted');
-      d.card.focus({ preventScroll: true });
+      if (document.hasFocus()) d.card.focus({ preventScroll: true }); // don't pull focus back from the host page
       music.video = false;
       syncMusic();
     };
