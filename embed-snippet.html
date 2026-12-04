@@ -712,7 +712,9 @@
         }, 150);
       });
       window.addEventListener('message', function (e) {
-        if (e.source === window.parent && e.data && e.data.type === 'cfp12:close') closeDay();
+        if (e.source !== window.parent || !e.data) return;
+        if (e.data.type === 'cfp12:close') closeDay();
+        if (e.data.type === 'cfp12:ping') reportHeight(); // the helper loaded after our first report: send the height again
       });
     }
   }
