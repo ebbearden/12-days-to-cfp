@@ -74,8 +74,9 @@
     snowDensity: 1,            // 0.5 = lighter, 2 = heavier
 
     fonts: {
-      // Brand fonts first; falls back to condensed system fonts if the site doesn't load them.
-      display: '"United Sans Condensed","United Sans Cond","United Sans","Gotham Condensed","HelveticaNeue-CondensedBlack","Roboto Condensed","sans-serif-condensed","Arial Narrow",Arial,sans-serif',
+      // Helvetica Neue Condensed Black (built into iPhone, iPad and Mac), then the closest condensed font on Android and Windows.
+      // United Sans and Gotham are deliberately NOT listed: computers that have them installed would show different lettering.
+      display: '"HelveticaNeue-CondensedBlack","Helvetica Neue Condensed Black","Roboto Condensed","sans-serif-condensed","Arial Narrow",Arial,sans-serif',
       body: 'inherit'          // inherit = use whatever font BYUcougars.com uses
     },
 
