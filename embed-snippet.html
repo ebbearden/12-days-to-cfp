@@ -62,7 +62,8 @@
     fonts: {
       // Helvetica Neue Condensed Black (built into iPhone, iPad and Mac), then the closest condensed font on Android and Windows.
       // United Sans and Gotham are deliberately NOT listed: computers that have them installed would show different lettering.
-      display: '"HelveticaNeue-CondensedBlack","Helvetica Neue Condensed Black","Roboto Condensed","sans-serif-condensed","Arial Narrow",Arial,sans-serif',
+      // "CFP12 Display" is a private name the script gives to that same Helvetica face, so Firefox can find it too (see addDisplayFont).
+      display: '"CFP12 Display","HelveticaNeue-CondensedBlack","Roboto Condensed","sans-serif-condensed","Arial Narrow",Arial,sans-serif',
       body: 'inherit'          // inherit = use whatever font BYUcougars.com uses
     },
 
@@ -457,6 +458,14 @@
     return el;
   }
   function styleTag() { return h('style', { text: CSS }); }
+  // Firefox will not pick a font by its internal name from a plain font list, and @font-face rules are ignored inside the
+  // calendar's sealed styles. So register the face once at page level under a private name. Devices that don't have it
+  // (Android, Windows) simply move on to the next font in the list.
+  function addDisplayFont() {
+    if (document.getElementById('cfp12-font')) return;
+    var st = h('style', { id: 'cfp12-font', text: '@font-face{font-family:"CFP12 Display";src:local("HelveticaNeue-CondensedBlack"),local("Helvetica Neue Condensed Black");font-weight:100 900;font-stretch:50% 200%}' });
+    (document.head || document.documentElement).appendChild(st);
+  }
   function parseYMD(s) { var p = String(s).split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
   function toYMD(d) { return d.toISOString().slice(0, 10); }
 
@@ -934,6 +943,20 @@
     setTimeout(function () { if (d.state === 'locked') nudge(d); else openDay(d); }, 900);
   }
 
+  /* ---------- keep the big Gameday word clear of the helmet tab ----------
+     Only matters where the condensed fonts are missing (e.g. plain Arial on some Windows PCs) and the card is narrow. */
+  function fitGameday() {
+    var card = DAYS[total - 1].card;
+    var word = card && card.querySelector('.gd b'), tab = card && card.querySelector('.idx');
+    if (!word || !tab || !document.createRange) return;
+    word.style.fontSize = '';
+    var room = card.clientWidth - 2 * (tab.offsetWidth + 8);
+    var r = document.createRange();
+    r.selectNodeContents(word);
+    var w = r.getBoundingClientRect().width;
+    if (room > 0 && w > room) word.style.fontSize = Math.floor(parseFloat(getComputedStyle(word).fontSize) * room / w) + 'px';
+  }
+
   /* ---------- iframe: tell the parent page how tall the calendar is ---------- */
   function reportHeight() {
     if (!framed || !section) return;
@@ -953,6 +976,7 @@
       else document.body.appendChild(mount);
     }
     if (mount.shadowRoot) return;
+    addDisplayFont();
     buildCalendar(mount);
     buildOverlay();
     refresh();
@@ -960,6 +984,8 @@
     window.addEventListener('hashchange', fromHash);
     document.addEventListener('visibilitychange', syncMusic);
     fromHash();
+    fitGameday();
+    if (window.ResizeObserver) new ResizeObserver(fitGameday).observe(DAYS[total - 1].card); else window.addEventListener('resize', fitGameday);
     if (framed) {
       reportHeight();
       window.addEventListener('load', reportHeight);
