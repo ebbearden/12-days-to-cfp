@@ -84,11 +84,14 @@
     /* ---------------------------------------------------------------------
      * THE 13 CARDS (in date order: first day … the day before the game, then Gameday)
      *
+     * Every opened card follows one layout: image up top, then the text, then the buttons.
+     * For a video, put a still image up top and add a button that links to it on YouTube.
+     *
      *   title       Headline shown when the card is opened
      *   cardImage   Photo on the card face (player / coach / mascot). Portrait works best (5:7).
      *               Leave '' for the plain blue card background. Transparent PNGs sit on that background.
      *   cardImagePosition   Optional crop focus, e.g. 'center 20%'
-     *   media       Optional. One of:
+     *   media       The picture at the top. Normally an image; the other kinds still work if ever needed:
      *                 { type: 'image',   src: '…jpg', alt: '…' }
      *                 { type: 'gif',     src: '…gif', alt: '…' }
      *                 { type: 'video',   src: '…mp4', poster: '…jpg' }
@@ -113,6 +116,7 @@
       { // 12 days to go · Sun, Dec 6 (Selection Sunday)
         title: 'Playoff in Provo',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/bTJedoZEQ9Yf7nnlcfDfOtgZXKyyLRGlZnmQYRFn.png',
+        media: { type: 'image', src: '', alt: '' },
         text: '<p>It’s official. The College Football Playoff is coming to LaVell Edwards Stadium.</p>' +
               '<ul>' +
                 '<li><strong>Matchup:</strong> BYU vs. Indiana</li>' +
@@ -174,6 +178,7 @@
       { // 5 days to go · Sun, Dec 13
         title: 'Devotional',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/Pg7JVCJ48cKuj8Tzh541M9Z7fQp5ZPgpUV4YIib1.png',
+        media: { type: 'image', src: '', alt: '' },
         text: '<p>Pause before game week. Join Cougar Nation for a special devotional on {date}.</p>',
         buttons: [{ label: 'Event Details', url: '' }]           // TODO: event link
       },
@@ -211,15 +216,13 @@
         lockUntilDay: true,
         title: 'Hype Video + Facility Tour',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/zVnbrGyFgYjsAT4zlazDTufAAddqbzmRc1HkfLBz.png',
-        media: { type: 'video', src: '', poster: '' },             // the new intro / hype video
-        text: '<p>One more sleep. The new intro video is here, so turn it up.</p>',
-        sections: [
-          {
-            title: 'Inside the Football Facility',
-            media: { type: 'video', src: '', poster: '' },         // the facility tour
-            text: '<p>Go behind the scenes with a tour of the BYU football facility.</p>' +
-                  '<p><strong>{day} night:</strong> LaVell Edwards Stadium, Miller Park and South Field glow blue.</p>'
-          }
+        media: { type: 'image', src: '', alt: '' },
+        text: '<p>One more sleep. The new intro video is here, so turn it up.</p>' +
+              '<p>Then go behind the scenes with a tour of the BYU football facility.</p>' +
+              '<p><strong>{day} night:</strong> LaVell Edwards Stadium, Miller Park and South Field glow blue.</p>',
+        buttons: [
+          { label: 'Watch the Hype Video', url: '' },              // TODO: YouTube link
+          { label: 'Tour the Facility', url: '' }                  // TODO: YouTube link
         ]
       },
       { // Gameday · Fri, Dec 18
