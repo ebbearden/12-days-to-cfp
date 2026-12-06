@@ -83,6 +83,8 @@
      *                 { type: 'embed',   src: 'https://…' }   (any iframe-able URL)
      *               Add  aspect: '1/1' | '4/5' | '9/16' | 'auto'  to change the shape (default 16/9).
      *   text        Optional. HTML allowed (<p>, <strong>, <a>, <ul>…)
+     *   sections    Optional. Extra blocks under the text, for a day with more than one thing:
+     *                 [{ title: 'Second headline', media: { … }, text: '<p>…</p>' }, …]   (each part is optional)
      *   buttons     Optional. [{ label: 'Enter to Win', url: 'https://…' }, …]
      *               Add  sameTab: true  to open in the same tab; the 2nd+ buttons are outlined.
      *
@@ -191,13 +193,20 @@
               '<p><strong>Also that night:</strong> LaVell Edwards Stadium, Miller Park and South Field glow blue.</p>',
         buttons: [{ label: 'Get Tickets', url: '' }]             // TODO: ticket link
       },
-      { // 1 day to go · Thu, Dec 17
+      { // 1 day to go · Thu, Dec 17 (hype video + facility tour, combined now that Gameday is Fri, Dec 18)
         lockUntilDay: true,
-        title: 'New Hype Video',
+        title: 'Hype Video + Facility Tour',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/zVnbrGyFgYjsAT4zlazDTufAAddqbzmRc1HkfLBz.png',
-        media: { type: 'video', src: '', poster: '' },
-        text: '<p>One more sleep. The new intro video is here, so turn it up.</p>' +
-              '<p><strong>{day} night:</strong> LaVell Edwards Stadium, Miller Park and South Field glow blue.</p>'
+        media: { type: 'video', src: '', poster: '' },             // the new intro / hype video
+        text: '<p>One more sleep. The new intro video is here, so turn it up.</p>',
+        sections: [
+          {
+            title: 'Inside the Football Facility',
+            media: { type: 'video', src: '', poster: '' },         // the facility tour
+            text: '<p>Go behind the scenes with a tour of the BYU football facility.</p>' +
+                  '<p><strong>{day} night:</strong> LaVell Edwards Stadium, Miller Park and South Field glow blue.</p>'
+          }
+        ]
       },
       { // Gameday · Fri, Dec 18
         title: 'Game Day',
@@ -434,6 +443,9 @@
 .txt ul,.txt ol{padding-left:20px}
 .txt li{margin:0 0 5px}
 .txt a{color:${ROYAL};font-weight:600}
+.sec{margin-top:22px;padding-top:20px;border-top:1px solid #dfe3e8}
+.ttl2{margin:0 0 12px;font-family:${F_DISPLAY};font-stretch:condensed;font-weight:900;font-size:clamp(22px,5.8vw,28px);line-height:1;text-transform:uppercase;color:${NAVY}}
+.sec .media{margin:0 0 14px;border-radius:10px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .btn{flex:1 1 190px;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border:2px solid ${ROYAL};border-radius:8px;background:${ROYAL};color:#fff;
   font-family:${F_DISPLAY};font-weight:800;font-size:16px;line-height:1.1;letter-spacing:.13em;text-align:center;text-decoration:none;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
@@ -771,6 +783,14 @@
     return box;
   }
 
+  function tokens(html, d) { return html.replace(/\{date\}/g, d.long).replace(/\{day\}/g, d.wdLong); }
+  // true when a card holds a video with its own sound (the background music steps aside for those)
+  function hasSound(d) {
+    return [d.media].concat((d.sections || []).map(function (x) { return x.media; })).some(function (m) {
+      return !!(m && m.src && /^(video|youtube|vimeo|embed)$/.test(m.type || '') && !m.autoplay);
+    });
+  }
+
   function fill(d) {
     fart.innerHTML = '';
     if (d.cardImage) fart.appendChild(h('img', { src: d.cardImage, alt: '' }));
@@ -789,9 +809,14 @@
     back.appendChild(h('div', { class: 'body' }, [
       h('p', { class: 'kick', text: d.name + ' · ' + d.short }),
       h('h3', { class: 'ttl', id: 'cfp12-ttl', text: d.title || d.name }),
-      d.text ? h('div', { class: 'txt', html: d.text.replace(/\{date\}/g, d.long).replace(/\{day\}/g, d.wdLong) }) : null,
-      btns.length ? h('div', { class: 'btns' }, btns) : null
-    ]));
+      d.text ? h('div', { class: 'txt', html: tokens(d.text, d) }) : null
+    ].concat((d.sections || []).map(function (sec) {
+      return h('section', { class: 'sec' }, [
+        sec.title ? h('h4', { class: 'ttl2', text: sec.title }) : null,
+        buildMedia(sec.media, sec.title || d.title),
+        sec.text ? h('div', { class: 'txt', html: tokens(sec.text, d) }) : null
+      ]);
+    }), [btns.length ? h('div', { class: 'btns' }, btns) : null])));
   }
 
   /* The card lifts off the grid, flips edge-on, and lands as the content panel.
@@ -846,7 +871,7 @@
     openedAt = Date.now();
     fill(d);
     // a card with its own sound pauses the music; it picks back up when the card closes
-    music.video = !!(d.media && d.media.src && /^(video|youtube|vimeo|embed)$/.test(d.media.type || '') && !d.media.autoplay);
+    music.video = hasSound(d);
     syncMusic();
     var rect = d.card.getBoundingClientRect();
     ov.hidden = false;
