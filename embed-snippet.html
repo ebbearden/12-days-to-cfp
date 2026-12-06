@@ -21,7 +21,7 @@
     eyebrow: 'BYU Football',
     titleLines: ['12 Days', 'to CFP'],
     subtitle: 'Twelve days of giveaways, surprises and gameday hype.',
-    footnote: 'A few surprises stay locked until their day. They open at midnight MT.',   // shown only while some cards can lock; {gameday} becomes e.g. "Dec 19"
+    footnote: 'A few surprises stay locked until their day. They open at midnight MT.',   // shown only while some cards can lock; {gameday} becomes e.g. "Dec 18"
     gamedayLabel: 'Gameday',
 
     // true  = cards count down: 12 on the first day, 1 on the day before the game ("8 Days to CFP")
@@ -31,7 +31,7 @@
 
     // The 13th card. The other twelve cards are the twelve days before it, in date order.
     // To set a specific date on any card instead, add  date: 'YYYY-MM-DD'  to that day below.
-    gameday: '2026-12-19',
+    gameday: '2026-12-18',
     timeZone: 'America/Denver',
 
     // Which cards are locked:
@@ -94,81 +94,93 @@
      * An empty media src shows a labelled placeholder box; remove the media line if a day has none.
      * ------------------------------------------------------------------- */
     days: [
-      { // 12 days to go · Mon, Dec 7
-        title: 'Win a CFP Helmet',
+      { // 12 days to go · Sun, Dec 6 (Selection Sunday)
+        title: 'Playoff in Provo',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/bTJedoZEQ9Yf7nnlcfDfOtgZXKyyLRGlZnmQYRFn.png',
+        text: '<p>It’s official. The College Football Playoff is coming to LaVell Edwards Stadium.</p>' +
+              '<ul>' +
+                '<li><strong>Matchup:</strong> BYU vs. Indiana</li>' +
+                '<li><strong>When:</strong> Friday, December 18, 6 PM MT</li>' +
+                '<li><strong>Where:</strong> LaVell Edwards Stadium</li>' +
+              '</ul>' +
+              '<p>The countdown starts now: twelve days of giveaways, surprises and gameday hype.</p>',
+        buttons: [{ label: 'Game Info', url: '' }]               // TODO: game info / ticket link
+      },
+      { // 11 days to go · Mon, Dec 7
+        title: 'Win a CFP Helmet',
+        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/zFacnXGQ7BGHs2cWIc0ZQ6sDgK9cdK0Z4RcPcPvB.png',
         media: { type: 'image', src: '', alt: '' },
-        text: '<p>The countdown is on. Twelve days, twelve ways to get ready for the Playoff in Provo.</p>' +
-              '<p>First up: enter for your chance to win a BYU football helmet with the College Football Playoff decal.</p>',
+        text: '<p>The countdown is on, and the first giveaway is a big one.</p>' +
+              '<p>Enter for your chance to win a BYU football helmet with the College Football Playoff decal.</p>',
         buttons: [{ label: 'Enter to Win', url: '' }]            // TODO: entry link
       },
-      { // 11 days to go · Tue, Dec 8
+      { // 10 days to go · Tue, Dec 8
         title: 'Playoff Photo Ops',
-        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/zFacnXGQ7BGHs2cWIc0ZQ6sDgK9cdK0Z4RcPcPvB.png',
+        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/bFlUDdXYJ2ONk3kkMeF5eYRi7CS5ygBVWSO9lR20.png',
         media: { type: 'image', src: '', alt: '' },
         text: '<p>Playoff photo ops are popping up around Utah County. Find one, snap a photo and take home a poster.</p>' +
               '<p>Share your shot and tag BYU Football. We’ll be posting our favorites.</p>',
         buttons: [{ label: 'Find a Photo Op', url: '' }]         // TODO: locations link
       },
-      { // 10 days to go · Wed, Dec 9
+      { // 9 days to go · Wed, Dec 9
         title: 'True Blue Wednesday',
-        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/bFlUDdXYJ2ONk3kkMeF5eYRi7CS5ygBVWSO9lR20.png',
+        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/0irc7SaAzdwCwiBYS1WBqH1RTF2dm4QByiFh5iv5.png',
         media: { type: 'image', src: '', alt: '' },
         text: '<p>{date} is True Blue Wednesday. Fly your BYU flag and turn your lights blue.</p>' +
               '<p>Then cheer on the Cougars: women’s and men’s basketball both play that day.</p>',
         buttons: [{ label: 'Basketball Schedule', url: '' }]     // TODO: schedule / tickets link
       },
-      { // 9 days to go · Thu, Dec 10
+      { // 8 days to go · Thu, Dec 10
         lockUntilDay: true,
         title: 'Swig + Crumbl Drop',
-        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/0irc7SaAzdwCwiBYS1WBqH1RTF2dm4QByiFh5iv5.png',
+        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/mqKvXYhwa2JKjrq1rp0glSGD3ODGZDMZFhl0TLhT.png',
         media: { type: 'image', src: '', alt: '' },
         text: '<p>Game week tastes better. A Playoff drink at Swig and a Playoff cookie at Crumbl drop {date}.</p>',
         buttons: [{ label: 'See the Details', url: '' }]         // TODO: partner details link
       },
-      { // 8 days to go · Fri, Dec 11
+      { // 7 days to go · Fri, Dec 11
         lockUntilDay: true,
         title: 'Luminaria',
-        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/mqKvXYhwa2JKjrq1rp0glSGD3ODGZDMZFhl0TLhT.png',
+        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/fAzqUNoUBhsUMN6iMHOTicLBprimmH2yvJSA5ouB.png',
         media: { type: 'image', src: '', alt: '' },
         text: '<p>The countdown lights up Luminaria on {date}. Bundle up, wear your blue and look for BYU among the lights.</p>',
         buttons: [{ label: 'Event Details', url: '' }]           // TODO: event link
       },
-      { // 7 days to go · Sat, Dec 12
+      { // 6 days to go · Sat, Dec 12
         title: 'Cosmo Parade',
-        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/fAzqUNoUBhsUMN6iMHOTicLBprimmH2yvJSA5ouB.png',
+        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/FNjkmWWYAV4qvFdd8qTzrP8pTE3fWGZuHqehYZcN.png',
         media: { type: 'image', src: '', alt: '' },
         text: '<p>Cosmo is taking the countdown to the streets on the morning of {date}, with the Cougarettes and the Dunk Team along for the ride.</p>' +
               '<p>Follow BYU on social for live route updates.</p>' +
               '<p>Men’s and women’s basketball both play that day, too.</p>',
         buttons: [{ label: 'See the Route', url: '' }]           // TODO: route link
       },
-      { // 6 days to go · Sun, Dec 13
+      { // 5 days to go · Sun, Dec 13
         title: 'Devotional',
-        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/FNjkmWWYAV4qvFdd8qTzrP8pTE3fWGZuHqehYZcN.png',
+        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/Pg7JVCJ48cKuj8Tzh541M9Z7fQp5ZPgpUV4YIib1.png',
         text: '<p>Pause before game week. Join Cougar Nation for a special devotional on {date}.</p>',
         buttons: [{ label: 'Event Details', url: '' }]           // TODO: event link
       },
-      { // 5 days to go · Mon, Dec 14
+      { // 4 days to go · Mon, Dec 14
         title: 'The Cut Movie Night',
-        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/Pg7JVCJ48cKuj8Tzh541M9Z7fQp5ZPgpUV4YIib1.png',
+        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/ELBtAMTsImIY4u5lykfkuSAdlHRROiQxVRxpFCPb.png',
         media: { type: 'image', src: '', alt: '' },
         text: '<p>The best of <em>The Cut</em> is headed to the big screen. Join us for movie night at Megaplex on {date}.</p>' +
               '<p><strong>Starting that night:</strong> the lights at LaVell Edwards Stadium, Miller Park and South Field turn blue.</p>',
         buttons: [{ label: 'Movie Night Details', url: '' }]     // TODO: RSVP / ticket link
       },
-      { // 4 days to go · Tue, Dec 15
+      { // 3 days to go · Tue, Dec 15
         title: 'Door Decorating Winner',
-        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/ELBtAMTsImIY4u5lykfkuSAdlHRROiQxVRxpFCPb.png',
+        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/g2JRMVBORwHbQkAUuzPIgtNRCFboJ8pM0GMfX1SU.png',
         media: { type: 'image', src: '', alt: '' },
         text: '<p>Local elementary schools decorated their doors for the Playoff, and fans cast the votes. The winner is announced {date}.</p>' +
               '<p>Women’s and men’s basketball both play that day.</p>' +
               '<p><strong>{day} night:</strong> LaVell Edwards Stadium, Miller Park and South Field glow blue.</p>',
         buttons: [{ label: 'See the Winner', url: '' }]          // TODO: winner / voting link
       },
-      { // 3 days to go · Wed, Dec 16
+      { // 2 days to go · Wed, Dec 16
         title: 'Indoor Fan Fest',
-        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/g2JRMVBORwHbQkAUuzPIgtNRCFboJ8pM0GMfX1SU.png',
+        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/BX815c1Pb7e8qZvzvT9R92Hj7dhvb12vRmXj4DyN.png',
         media: { type: 'image', src: '', alt: '' },
         text: '<p>The biggest party of the countdown: a trophy display, a Pop-Tart bar, the Combine, a DJ and Cosmo.</p>' +
               '<ul>' +
@@ -179,26 +191,23 @@
               '<p><strong>Also that night:</strong> LaVell Edwards Stadium, Miller Park and South Field glow blue.</p>',
         buttons: [{ label: 'Get Tickets', url: '' }]             // TODO: ticket link
       },
-      { // 2 days to go · Thu, Dec 17
+      { // 1 day to go · Thu, Dec 17
         lockUntilDay: true,
         title: 'New Hype Video',
-        cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/BX815c1Pb7e8qZvzvT9R92Hj7dhvb12vRmXj4DyN.png',
-        media: { type: 'video', src: '', poster: '' },
-        text: '<p>The new intro video is here. Turn it up.</p>' +
-              '<p><strong>{day} night:</strong> LaVell Edwards Stadium, Miller Park and South Field glow blue.</p>'
-      },
-      { // 1 day to go · Fri, Dec 18
-        lockUntilDay: true,
-        title: 'Inside the Football Facility',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/zVnbrGyFgYjsAT4zlazDTufAAddqbzmRc1HkfLBz.png',
         media: { type: 'video', src: '', poster: '' },
-        text: '<p>One more sleep. Go behind the scenes with a tour of the BYU football facility.</p>'
+        text: '<p>One more sleep. The new intro video is here, so turn it up.</p>' +
+              '<p><strong>{day} night:</strong> LaVell Edwards Stadium, Miller Park and South Field glow blue.</p>'
       },
-      { // Gameday · Sat, Dec 19
+      { // Gameday · Fri, Dec 18
         title: 'Game Day',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/B5IHlVsOiedjhdw4SPKJZWOsmEgpIzaty9Gq0L3q.jpg',
         media: { type: 'image', src: '', alt: '' },
-        text: '<p>The College Football Playoff comes to LaVell Edwards Stadium on {date}.</p>' +
+        text: '<p>BYU vs. Indiana in the first round of the College Football Playoff.</p>' +
+              '<ul>' +
+                '<li><strong>When:</strong> {date}, 6 PM MT</li>' +
+                '<li><strong>Where:</strong> LaVell Edwards Stadium</li>' +
+              '</ul>' +
               '<p>Be early. Be loud. Go Cougs.</p>',
         buttons: [{ label: 'Gameday Info', url: '' }]            // TODO: gameday info link
       }
