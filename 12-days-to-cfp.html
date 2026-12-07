@@ -73,6 +73,15 @@
     snow: true,
     snowDensity: 1,            // 0.5 = lighter, 2 = heavier
 
+    // Easter egg: a little picture that flies across the calendar every few seconds. Tapping it opens the link in a new tab.
+    // Leave url '' to switch it off. everySeconds is the wait between flights, picked at random between the two numbers.
+    easterEgg: {
+      image: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/uNrMPpA28TBHko6txWUPfbGRbJr0jCb3IgwC9qZW.png',
+      url: '',
+      label: 'Rocket Cosmo. Tap for a surprise.',
+      everySeconds: [8, 10]
+    },
+
     fonts: {
       // Helvetica Neue Condensed Black (built into iPhone, iPad and Mac), then the closest condensed font on Android and Windows.
       // United Sans and Gotham are deliberately NOT listed: computers that have them installed would show different lettering.
@@ -327,6 +336,15 @@
 .lights svg:nth-child(3n+1) circle{animation-delay:-1.1s}
 .lights svg:nth-child(3n+2) circle{animation-delay:-2.3s}
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.22}}
+
+/* easter egg: the flyer, and a column of invisible markers used to tell which part of the calendar is on screen */
+.rail{position:absolute;inset:0;z-index:0;pointer-events:none;visibility:hidden}
+.rail i{position:absolute;left:50%;width:1px;height:1px}
+.egg{position:absolute;top:0;left:0;z-index:4;display:block;width:clamp(92px,13cqi,136px);line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform}
+.egg[hidden]{display:none}
+.egg img{display:block;width:100%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:bob 1.1s ease-in-out infinite alternate;-webkit-user-drag:none;user-select:none}
+@media (hover:hover){.egg:hover img{filter:drop-shadow(0 0 10px rgba(255,255,255,.9))}}
+@keyframes bob{from{transform:translateY(-4px) rotate(-3deg)}to{transform:translateY(4px) rotate(3deg)}}
 
 /* header */
 .hd{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:34px 2px 22px}
@@ -725,6 +743,7 @@
     ]);
     root.appendChild(section);
     if (canvas) startSnow(canvas, section);
+    startEgg(section);
   }
 
   function refresh() {
@@ -1016,6 +1035,74 @@
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; sync(); }).observe(host);
     document.addEventListener('visibilitychange', sync);
     sync();
+  }
+
+  /* ---------- easter egg: a flyer that crosses the part of the calendar that is on screen, and opens a link ---------- */
+  function startEgg(host) {
+    var E = CONFIG.easterEgg;
+    if (!E || !E.image || !E.url || reduceMotion || !host.animate || !window.IntersectionObserver) return;
+    var STEP = 60;
+    var img = h('img', { src: E.image, alt: '', draggable: 'false' });
+    var egg = h('a', { class: 'egg', href: E.url, target: '_blank', rel: 'noopener', tabindex: '-1', 'aria-label': E.label || 'Surprise' }, [img]);
+    var rail = h('div', { class: 'rail', 'aria-hidden': 'true' });
+    egg.hidden = true;
+    host.appendChild(rail);
+    host.appendChild(egg);
+
+    // Markers down the calendar report whether they are on screen (this also works inside the CMS iframe),
+    // so each flight can be placed where the fan is actually looking.
+    var marks = [], seen = [], anim = null;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[+e.target.getAttribute('data-i')] = e.isIntersecting; });
+    });
+    function layMarks() {
+      var n = Math.max(1, Math.ceil(host.clientHeight / STEP));
+      while (marks.length < n) {
+        var m = h('i', { 'data-i': String(marks.length) });
+        m.style.top = marks.length * STEP + 'px';
+        rail.appendChild(m); io.observe(m); marks.push(m);
+      }
+      while (marks.length > n) { var x = marks.pop(); io.unobserve(x); rail.removeChild(x); }
+      seen.length = marks.length;
+    }
+    function fly() {
+      var gap = E.everySeconds || [8, 10];
+      setTimeout(fly, (gap[0] + Math.random() * (gap[1] - gap[0])) * 1000);
+      if (anim || document.hidden || (ov && !ov.hidden)) return;
+      var first = seen.indexOf(true), last = seen.lastIndexOf(true);
+      if (first < 0) return;
+      egg.hidden = false;
+      var w = egg.offsetWidth, hgt = egg.offsetHeight, W = host.clientWidth;
+      var top = first * STEP + 6, bot = Math.min(host.clientHeight, last * STEP) - hgt - 6;
+      if (!w || !hgt || bot < top) { egg.hidden = true; return; }
+      // he flies left to right and climbs a little, the way he is drawn
+      var rise = Math.min(bot - top, W * 0.14);
+      var y0 = top + rise + Math.random() * (bot - top - rise);
+      anim = egg.animate(
+        [{ transform: 'translate(' + (-w) + 'px,' + y0 + 'px)' }, { transform: 'translate(' + W + 'px,' + (y0 - rise) + 'px)' }],
+        { duration: Math.max(4000, Math.min(6000, W / 230 * 1000)), easing: 'linear' });
+      anim.onfinish = anim.oncancel = function () { anim = null; egg.hidden = true; };
+    }
+    // a mouse hovering over him holds him still for a moment so he is easy to click; once clicked he rockets away
+    var hold = 0;
+    function release() { clearTimeout(hold); if (anim) anim.play(); }
+    egg.addEventListener('pointerenter', function (e) {
+      if (!anim || e.pointerType !== 'mouse') return;
+      anim.pause();
+      clearTimeout(hold);
+      hold = setTimeout(release, 2500);
+    });
+    egg.addEventListener('pointerleave', release);
+    egg.addEventListener('click', function () {
+      release();
+      if (anim) anim.playbackRate = 3;
+      if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'cfp12_egg_click' });
+    });
+
+    layMarks();
+    if (window.ResizeObserver) new ResizeObserver(layMarks).observe(host);
+    var begin = function () { setTimeout(fly, 4000); };
+    if (img.complete && img.naturalWidth) begin(); else img.addEventListener('load', begin);
   }
 
   /* ---------- deep links: #day-5, #gameday ---------- */
