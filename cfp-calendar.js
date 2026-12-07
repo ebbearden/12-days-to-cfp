@@ -18,7 +18,7 @@
     eyebrow: 'BYU Football',
     titleLines: ['12 Days', 'to CFP'],
     subtitle: 'Twelve days of giveaways, surprises and gameday hype.',
-    footnote: 'A few surprises stay locked until their day. They open at midnight MT.',   // shown only while some cards can lock; {gameday} becomes e.g. "Dec 18"
+    lockNote: 'Locked cards are surprises. They open on their day.',   // small line under the subtitle, shown only while a card is still locked
     gamedayLabel: 'Gameday',
 
     // true  = cards count down: 12 on the first day, 1 on the day before the game ("8 Days to CFP")
@@ -310,6 +310,8 @@
 @keyframes rise{from{opacity:0;transform:translateY(.35em) rotate(4deg)}to{opacity:1;transform:none}}
 @keyframes glint{0%,13%,100%{text-shadow:0 3px 0 rgba(0,0,0,.22)}6%{text-shadow:0 3px 0 rgba(0,0,0,.22),0 0 16px rgba(255,255,255,.95),0 0 42px rgba(255,255,255,.6)}}
 .sub{max-width:540px;margin:14px auto 0;font-size:15px;line-height:1.45;opacity:.92}
+.note{max-width:540px;margin:7px auto 0;font-size:13px;line-height:1.4;opacity:.78;text-wrap:balance}
+.note svg{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px}
 .status{display:inline-flex;align-items:center;gap:9px;margin:16px 0 0;padding:7px 15px 7px 13px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(0,0,0,.2);
   font-family:${F_DISPLAY};font-weight:700;font-size:13px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase}
 .status::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:tw 1.8s ease-in-out infinite}
@@ -323,7 +325,6 @@
 .music.is-on,.music.is-on:hover{background:#fff;border-color:#fff;color:${ROYAL}}
 .music.is-on .note{opacity:1}
 .music.is-on .slash{display:none}
-.foot{position:relative;z-index:2;margin:22px auto 0;font-size:12.5px;letter-spacing:.04em;opacity:.7}
 
 /* ---------- grid ---------- */
 .grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:1180px;margin:0 auto;padding:0;list-style:none}
@@ -566,7 +567,7 @@
   }
 
   /* ---------- state shared across functions ---------- */
-  var root, section, statusEl, liveEl, ov, flip, front, fart, backwrap, back, closeBtn;
+  var root, section, statusEl, noteEl, liveEl, ov, flip, front, fart, backwrap, back, closeBtn;
   var activeDay = null, busy = false, wantClose = false, openedAt = 0, prevOverflow = '', msgTimer = 0;
   var framed = false;
   try { framed = window.self !== window.top; } catch (e) { framed = true; }
@@ -665,6 +666,8 @@
     title.appendChild(inner);
 
     statusEl = h('p', { class: 'status' });
+    noteEl = CONFIG.lockNote ? h('p', { class: 'note', html: ICON_LOCK }) : null;
+    if (noteEl) noteEl.appendChild(h('span', { text: CONFIG.lockNote }));
     liveEl = h('div', { class: 'sr', 'aria-live': 'polite' });
     var grid = h('ul', { class: 'grid' }, DAYS.map(buildCard));
     var canvas = CONFIG.snow && !reduceMotion ? h('canvas', { class: 'snow', 'aria-hidden': 'true' }) : null;
@@ -680,11 +683,11 @@
         CONFIG.eyebrow ? h('p', { class: 'eyebrow', text: CONFIG.eyebrow }) : null,
         title,
         CONFIG.subtitle ? h('p', { class: 'sub', text: CONFIG.subtitle }) : null,
+        noteEl,
         statusEl
       ]),
       buildMusicButton(),
       grid,
-      CONFIG.footnote && DAYS.some(function (d) { return d.locks; }) ? h('p', { class: 'foot', text: CONFIG.footnote.replace(/\{gameday\}/g, DAYS[total - 1].mo + ' ' + DAYS[total - 1].dom) }) : null,
       canvas,
       liveEl
     ]);
@@ -704,6 +707,7 @@
         : (d.title ? d.title + (/[.!?]$/.test(d.title) ? ' ' : '. ') : '') + (d.highlight ? d.highlight + '. ' : '') + (d.state === 'today' ? 'Unlocked today. ' : '') + 'Open card.'));
     });
     statusEl.textContent = statusText();
+    if (noteEl) noteEl.hidden = !DAYS.some(function (d) { return d.state === 'locked'; });
   }
 
   function nudge(d) {
@@ -1009,7 +1013,7 @@
   /* ---------- iframe: tell the parent page how tall the calendar is ---------- */
   function reportHeight() {
     if (!framed || !section) return;
-    var last = section.querySelector('.foot') || section.querySelector('.grid');
+    var last = section.querySelector('.grid');
     var padBottom = parseFloat(getComputedStyle(section).paddingBottom) || 0;
     var height = Math.ceil(last.getBoundingClientRect().bottom - section.getBoundingClientRect().top + padBottom);
     try { window.parent.postMessage({ type: 'cfp12:height', height: height }, '*'); } catch (e) {}
