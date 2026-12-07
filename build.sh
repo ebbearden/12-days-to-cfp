@@ -13,12 +13,12 @@ awk '
     print "  </script>"
     next
   }
-  /Standalone page: use this file for local preview/ { print "  <!-- 12 Days to CFP: self-contained page for the Iframe Embed. Generated from cfp-calendar.js; do not edit here. -->"; next }
+  /Standalone page: use this file for local preview/ { print "  <!-- CFP Countdown: self-contained page for the Iframe Embed. Generated from cfp-calendar.js; do not edit here. -->"; next }
   { print }
 ' index.html > 12-days-to-cfp.html
 
 {
-  printf '%s\n' '<!-- 12 Days to CFP: paste this whole block into a "Custom Script" element. Generated from cfp-calendar.js; do not edit here. -->'
+  printf '%s\n' '<!-- CFP Countdown: paste this whole block into a "Custom Script" element. Generated from cfp-calendar.js; do not edit here. -->'
   printf '%s\n' '<div id="cfp-12-days"></div>'
   printf '%s\n' '<script>'
   cat cfp-calendar.js

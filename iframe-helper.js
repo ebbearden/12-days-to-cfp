@@ -1,4 +1,4 @@
-/* 12 Days to CFP: helper for the page that holds the calendar's iframe.
+/* CFP Countdown: helper for the page that holds the calendar's iframe.
    Load it on that page (in the CMS: a "Custom Script" block with this file's URL in the Script field).
    1. Sizes the calendar's iframe to fit its content at every screen width, so nothing is cut off and there is no inner scrollbar.
    2. Closes an opened card when someone taps anywhere on the page outside the calendar. */
