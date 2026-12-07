@@ -185,7 +185,7 @@
       { // 2 days to go · Wed, Dec 16
         title: 'Indoor Fan Fest',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/BX815c1Pb7e8qZvzvT9R92Hj7dhvb12vRmXj4DyN.png',
-        media: { type: 'image', src: '', alt: '' },
+        media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/SZYov0zpg0JBaz0MG2BYdtLxV36eealOH8rK6ZDm.jpg', alt: 'BYU fans gathered at a fan fest' },
         text: '<p>The biggest party of the countdown: a trophy display, a Pop-Tart bar, the Combine, a DJ and Cosmo.</p>' +
               '<ul>' +
                 '<li><strong>When:</strong> {date}, 6–9 PM</li>' +
@@ -211,7 +211,7 @@
       { // Gameday · Fri, Dec 18
         title: 'Game Day',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/B5IHlVsOiedjhdw4SPKJZWOsmEgpIzaty9Gq0L3q.jpg',
-        media: { type: 'image', src: '', alt: '' },
+        media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/JRQrwIrfoZgjg9aQBDuOzVHDjIxR8ZdcefBvjXR0.jpg', alt: 'BYU football players gather before taking the field at LaVell Edwards Stadium' },
         text: '<p>BYU vs. Indiana in the first round of the College Football Playoff.</p>' +
               '<ul>' +
                 '<li><strong>When:</strong> {date}, 6 PM MT</li>' +
