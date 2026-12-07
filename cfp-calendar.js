@@ -117,7 +117,7 @@
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/aDlWHoNBtSbciBlWIIbtSJi2z1vzRvy0NbVROWdo.jpg', alt: 'BYU football helmet resting on the grass' },
         text: '<p>The countdown is on, and the first giveaway is a big one.</p>' +
               '<p>Enter for your chance to win a BYU football helmet with the College Football Playoff decal.</p>',
-        buttons: [{ label: 'Enter to Win', url: '' }]            // TODO: entry link
+        buttons: [{ label: 'Enter to Win', url: 'https://web.witcontests.com/byu/sweepstakes/win/12-days-to-cfp-helmet-261207' }]
       },
       { // 10 days to go · Tue, Dec 8
         title: 'Playoff Photo Ops',
