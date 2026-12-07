@@ -100,7 +100,7 @@
      * ------------------------------------------------------------------- */
     days: [
       { // 12 days to go · Sun, Dec 6 (Selection Sunday)
-        title: 'Playoff in Provo',
+        title: 'We’re in!',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/bTJedoZEQ9Yf7nnlcfDfOtgZXKyyLRGlZnmQYRFn.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/QNH1uLRwjAJVhDI3GBmkUiX2S9c9jpfm7j5Pwf4i.jpg', alt: 'Playoffs in Provo logo' },
         text: '<p>It’s official. The College Football Playoff is coming to LaVell Edwards Stadium.</p>' +
@@ -125,7 +125,7 @@
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/bFlUDdXYJ2ONk3kkMeF5eYRi7CS5ygBVWSO9lR20.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/G0FuAMKpSwr2eCK4ELxK1UDZZunD0JW7J1WAbEDM.jpg', alt: 'Fans pose for a photo at a giant BYU sign' },
         text: '<p>Playoff photo ops are popping up around Utah County. Find one, snap a photo and take home a poster.</p>' +
-              '<p>Share your shot and tag BYU Football. We’ll be posting our favorites.</p>',
+              '<p>Share your shot and tag @BYUFootball. We’ll be posting our favorites.</p>',
         buttons: [{ label: 'Find a Photo Op', url: '' }]         // TODO: locations link
       },
       { // 9 days to go · Wed, Dec 9
@@ -157,7 +157,6 @@
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/FNjkmWWYAV4qvFdd8qTzrP8pTE3fWGZuHqehYZcN.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/M1aI8dcY2bpS8EaPMRFDaRlLa9gX1nmAQpMxD0RW.jpg', alt: 'Cosmo the Cougar pointing at the camera' },
         text: '<p>Cosmo is taking the countdown to the streets on the morning of {date}, with the Cougarettes and the Dunk Team along for the ride.</p>' +
-              '<p>Follow BYU on social for live route updates.</p>' +
               '<p>Men’s and women’s basketball both play that day, too.</p>',
         buttons: [{ label: 'See the Route', url: '' }]           // TODO: route link
       },
@@ -165,25 +164,26 @@
         title: 'Devotional',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/Pg7JVCJ48cKuj8Tzh541M9Z7fQp5ZPgpUV4YIib1.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/9riMFnh2X4ZKP2vwfmi0E3fYLchYmz9PiEgGiyAm.jpg', alt: 'A speaker at the podium' },
-        text: '<p>Pause before game week. Join Cougar Nation for a special devotional on {date}.</p>',
+        text: '<p>Pause before game week. Join Cougar Nation for a special devotional on {date}.</p>' +
+              '<p>More details to come.</p>',
         buttons: [{ label: 'Event Details', url: '' }]           // TODO: event link
       },
       { // 4 days to go · Mon, Dec 14
         title: 'The Cut Movie Night',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/ELBtAMTsImIY4u5lykfkuSAdlHRROiQxVRxpFCPb.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/zhmp4BnjiOiUSrTGehut8VGTy174dIyL5H2TXQZs.jpg', alt: 'The Cut: BYU vs. Notre Dame' },
-        text: '<p>The best of <em>The Cut</em> is headed to the big screen. Join us for movie night at Megaplex on {date}.</p>' +
+        text: '<p>The best of <em>The Cut</em> is headed to the big screen. Join us for movie night at Megaplex on {date}. Theaters will be announced closer to the date.</p>' +
               '<p><strong>Starting that night:</strong> the lights at LaVell Edwards Stadium, Miller Park and South Field turn blue.</p>',
         buttons: [{ label: 'Movie Night Details', url: '' }]     // TODO: RSVP / ticket link
       },
       { // 3 days to go · Tue, Dec 15
-        title: 'Door Decorating Winner',
+        title: 'Door Decorating',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/g2JRMVBORwHbQkAUuzPIgtNRCFboJ8pM0GMfX1SU.png',
         media: { type: 'image', src: '', alt: '' },
-        text: '<p>Local elementary schools decorated their doors for the Playoff, and fans cast the votes. The winner is announced {date}.</p>' +
+        text: '<p>Deck out a door for the Playoff. It can be a door at your elementary school or the front door of your house.</p>' +
               '<p>Women’s and men’s basketball both play that day.</p>' +
               '<p><strong>{day} night:</strong> LaVell Edwards Stadium, Miller Park and South Field glow blue.</p>',
-        buttons: [{ label: 'See the Winner', url: '' }]          // TODO: winner / voting link
+        buttons: [{ label: 'Contest Details', url: '' }]         // TODO: contest link
       },
       { // 2 days to go · Wed, Dec 16
         title: 'Indoor Fan Fest',
@@ -689,7 +689,7 @@
       d.card.setAttribute('aria-disabled', d.state === 'locked' ? 'true' : 'false');
       d.card.setAttribute('aria-label', d.name + ', ' + d.long + '. ' + (d.state === 'locked'
         ? 'Locked. Opens ' + d.unlockLong + '.'
-        : (d.title ? d.title + '. ' : '') + (d.state === 'today' ? 'Unlocked today. ' : '') + 'Open card.'));
+        : (d.title ? d.title + (/[.!?]$/.test(d.title) ? ' ' : '. ') : '') + (d.state === 'today' ? 'Unlocked today. ' : '') + 'Open card.'));
     });
     statusEl.textContent = statusText();
   }
