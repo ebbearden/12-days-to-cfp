@@ -190,7 +190,7 @@
         title: 'Indoor Fan Fest',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/BX815c1Pb7e8qZvzvT9R92Hj7dhvb12vRmXj4DyN.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/SZYov0zpg0JBaz0MG2BYdtLxV36eealOH8rK6ZDm.jpg', alt: 'BYU fans gathered at a fan fest' },
-        text: '<p>The biggest party of the countdown: a trophy display, a Pop-Tart bar, the Combine, a DJ and Cosmo.</p>' +
+        text: '<p>The biggest party of the countdown: BYU SportsNation show on site, former BYU player photos &amp; autographs, NFL Combine drills, DJ, Cosmo, spirit squad and more!</p>' +
               '<ul>' +
                 '<li><strong>When:</strong> {date}, 6–9 PM</li>' +
                 '<li><strong>BYUtv show:</strong> 6–7 PM</li>' +
