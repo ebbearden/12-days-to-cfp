@@ -136,9 +136,7 @@
         title: 'True Blue Wednesday',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/0irc7SaAzdwCwiBYS1WBqH1RTF2dm4QByiFh5iv5.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/MCIgK36v8x3OCADKr14DqcTJK3Iz14XomcPWKVgR.jpg', alt: 'A BYU flag and a house lit with blue holiday lights' },
-        text: '<p>Fly your BYU flag, turn your house lights blue and rep the Y at home!</p>' +
-              '<p>Then cheer on the Cougars: women’s and men’s basketball both play that day.</p>',
-        buttons: [{ label: 'Basketball Schedule', url: '' }]     // TODO: schedule / tickets link
+        text: '<p>Fly your BYU flag, turn your house lights blue and rep the Y at home!</p>'
       },
       { // 8 days to go · Thu, Dec 10
         lockUntilDay: true,
@@ -160,8 +158,7 @@
         title: 'Cosmo Parade',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/FNjkmWWYAV4qvFdd8qTzrP8pTE3fWGZuHqehYZcN.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/M1aI8dcY2bpS8EaPMRFDaRlLa9gX1nmAQpMxD0RW.jpg', alt: 'Cosmo the Cougar pointing at the camera' },
-        text: '<p>Cosmo is taking the countdown to the streets on the morning of {date}, with the Cougarettes and the Dunk Team along for the ride.</p>' +
-              '<p>Men’s and women’s basketball both play that day, too.</p>',
+        text: '<p>Cosmo is taking the countdown to the streets on the morning of {date}, with the Cougarettes and the Dunk Team along for the ride.</p>',
         buttons: [{ label: 'See the Route', url: '' }]           // TODO: route link
       },
       { // 5 days to go · Sun, Dec 13
@@ -190,7 +187,6 @@
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/ZerlIdHgiLX32bC6Q0Ih69PXCmlWzoHtwUZVc96D.jpg', alt: 'A school door decorated with BYU football art' },
         text: '<p>Doors at schools and homes are decked out for the Playoff. On {date}, vote for your favorite and help pick the winner.</p>' +
               '<p>The voting link will be posted here that day.</p>' +
-              '<p>Women’s and men’s basketball both play that day.</p>' +
               '<p><strong>{day} night:</strong> LaVell Edwards Stadium, Miller Park and South Field glow blue.</p>',
         buttons: [{ label: 'Vote Now', url: '' }]                // TODO: voting link
       },
