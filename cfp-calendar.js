@@ -137,7 +137,7 @@
         lockUntilDay: true,
         title: 'Swig + Crumbl Drop',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/mqKvXYhwa2JKjrq1rp0glSGD3ODGZDMZFhl0TLhT.png',
-        media: { type: 'image', src: '', alt: '' },
+        media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/SZYov0zpg0JBaz0MG2BYdtLxV36eealOH8rK6ZDm.jpg', alt: 'BYU fans gathered at a Go Cougs tent' },
         text: '<p>Game week tastes better. A Playoff drink at Swig and a Playoff cookie at Crumbl drop {date}.</p>',
         buttons: [{ label: 'See the Details', url: '' }]         // TODO: partner details link
       },
@@ -145,7 +145,7 @@
         lockUntilDay: true,
         title: 'Luminaria',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/fAzqUNoUBhsUMN6iMHOTicLBprimmH2yvJSA5ouB.png',
-        media: { type: 'image', src: '', alt: '' },
+        media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/0u0qIQ5BR3RCDWmOzXmkIAm9qSifKE9bQEkMUV4U.jpg', alt: 'Luminaria: Experience the Light' },
         text: '<p>The countdown lights up Luminaria on {date}. Bundle up, wear your blue and look for BYU among the lights.</p>',
         buttons: [{ label: 'Event Details', url: '' }]           // TODO: event link
       },
@@ -199,7 +199,7 @@
         lockUntilDay: true,
         title: 'Hype Video + Facility Tour',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/zVnbrGyFgYjsAT4zlazDTufAAddqbzmRc1HkfLBz.png',
-        media: { type: 'image', src: '', alt: '' },
+        media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/0LciFOBqAvLESDOIB9RMEZ4pHxqBFnTEd3aI78S6.jpg', alt: 'Inside the BYU football facility' },
         text: '<p>One more sleep. The new intro video is here, so turn it up.</p>' +
               '<p>Then go behind the scenes with a tour of the BYU football facility.</p>' +
               '<p><strong>{day} night:</strong> LaVell Edwards Stadium, Miller Park and South Field glow blue.</p>',
