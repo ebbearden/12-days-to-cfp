@@ -88,6 +88,8 @@
      *   buttons     Optional. [{ label: 'Enter to Win', url: 'https://…' }, …]
      *               Add  sameTab: true  to open in the same tab; the 2nd+ buttons are outlined.
      *
+     *   highlight      Optional. A short tag such as 'Don’t Miss'. The card gets that ribbon and a soft white glow
+     *                  so it stands out from the rest. Keep it to a word or two. Remove the line to turn it off.
      *   lockUntilDay   Optional. true = keep this card locked until midnight (Mountain) on its own date.
      *                  Remove the line to open the card right away.
      * A button with an empty url stays hidden until you add its link.
@@ -187,6 +189,7 @@
         buttons: [{ label: 'Contest Details', url: '' }]         // TODO: contest link
       },
       { // 2 days to go · Wed, Dec 16
+        highlight: 'Don’t Miss',
         title: 'Indoor Fan Fest',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/BX815c1Pb7e8qZvzvT9R92Hj7dhvb12vRmXj4DyN.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/SZYov0zpg0JBaz0MG2BYdtLxV36eealOH8rK6ZDm.jpg', alt: 'BYU fans gathered at a fan fest' },
@@ -370,8 +373,15 @@
 .badge--today{padding:calc(var(--u)*3) calc(var(--u)*5);border-radius:99px;background:#fff;color:${ROYAL};font-size:calc(var(--u)*8.5);font-weight:900;line-height:1;letter-spacing:.12em;text-indent:.12em}
 .is-locked .badge--lock,.is-today .badge--today{display:flex}
 
+/* highlighted card: ribbon off the right edge + a slow white glow */
+.flag{position:absolute;top:calc(var(--u)*8);right:0;z-index:2;padding:calc(var(--u)*3.4) calc(var(--u)*5.5) calc(var(--u)*3.4) calc(var(--u)*9);background:#fff;color:${ROYAL};
+  font-size:calc(var(--u)*8.5);font-weight:900;line-height:1;letter-spacing:.1em;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,calc(var(--u)*4.5) 50%)}
+.is-feat .badge{top:calc(var(--u)*27)}
+.card.is-feat{box-shadow:0 0 22px 5px rgba(255,255,255,.6),0 8px 20px rgba(0,0,0,.36);animation:feat 3.2s ease-in-out infinite}
+@keyframes feat{0%,100%{box-shadow:0 0 14px 2px rgba(255,255,255,.45),0 8px 20px rgba(0,0,0,.36)}50%{box-shadow:0 0 34px 10px rgba(255,255,255,.8),0 8px 20px rgba(0,0,0,.36)}}
 .card.is-locked{background:${SILVER};cursor:default;box-shadow:0 4px 12px rgba(0,0,0,.3)}
-.is-locked .idx{background:${SILVER};color:${NAVY}}
+.is-locked .idx,.is-locked .flag{background:${SILVER};color:${NAVY}}
+.card.is-feat.is-locked{animation:none}
 .is-locked .art{filter:saturate(.55) brightness(.74)}
 .card.is-today{animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 3px #fff,0 0 0 0 rgba(255,255,255,.4),0 10px 28px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 3px #fff,0 0 26px 7px rgba(255,255,255,.5),0 10px 28px rgba(0,0,0,.4)}}
@@ -609,12 +619,13 @@
       art.appendChild(img);
     }
     var idxHtml = (d.isGD ? '' : '<b' + (d.n > 9 ? ' class="dd"' : '') + '>' + d.n + '</b>') + ICON_HELMET;
-    var card = h('button', { class: 'card', type: 'button' }, [
+    var card = h('button', { class: 'card' + (d.highlight ? ' is-feat' : ''), type: 'button' }, [
       art,
       h('span', { class: 'idx', 'aria-hidden': 'true', html: idxHtml }),
       d.isGD
         ? h('span', { class: 'gd', 'aria-hidden': 'true' }, [h('b', { text: CONFIG.gamedayLabel }), h('small', { text: d.wd + ' · ' + d.mo + ' ' + d.dom })])
         : h('span', { class: 'date', 'aria-hidden': 'true' }, [h('small', { text: d.wd }), h('b', { html: d.mo + ' ' + (d.dom > 9 ? '<span class="dd">' + d.dom + '</span>' : d.dom) })]),
+      d.highlight ? h('span', { class: 'flag', 'aria-hidden': 'true', text: d.highlight }) : null,
       h('span', { class: 'badge badge--lock', 'aria-hidden': 'true', html: ICON_LOCK }),
       h('span', { class: 'badge badge--today', 'aria-hidden': 'true', text: 'Today' }),
       h('span', { class: 'msg', 'aria-hidden': 'true' }, [h('span', { html: ICON_LOCK }), h('small', { text: 'Unlocks' }), h('b', { text: d.unlockShort })])
@@ -690,7 +701,7 @@
       d.card.setAttribute('aria-disabled', d.state === 'locked' ? 'true' : 'false');
       d.card.setAttribute('aria-label', d.name + ', ' + d.long + '. ' + (d.state === 'locked'
         ? 'Locked. Opens ' + d.unlockLong + '.'
-        : (d.title ? d.title + (/[.!?]$/.test(d.title) ? ' ' : '. ') : '') + (d.state === 'today' ? 'Unlocked today. ' : '') + 'Open card.'));
+        : (d.title ? d.title + (/[.!?]$/.test(d.title) ? ' ' : '. ') : '') + (d.highlight ? d.highlight + '. ' : '') + (d.state === 'today' ? 'Unlocked today. ' : '') + 'Open card.'));
     });
     statusEl.textContent = statusText();
   }
