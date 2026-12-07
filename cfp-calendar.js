@@ -130,7 +130,7 @@
                 '<li><strong>Traverse Mountain Outlets, Lehi:</strong> outdoor plaza by the grand lobby</li>' +
               '</ul>' +
               '<p>Share your shot and tag @BYUFootball.</p>',
-        buttons: [{ label: 'Find a Photo Op', url: '' }]         // TODO: locations link
+        buttons: [{ label: 'Submit Your Photo', url: 'https://gf.fan/byu-fb/cfpcountdownfans' }]
       },
       { // 9 days to go · Wed, Dec 9
         title: 'True Blue Wednesday',
