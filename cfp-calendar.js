@@ -97,7 +97,7 @@
      *   buttons     Optional. [{ label: 'Enter to Win', url: 'https://…' }, …]
      *               Add  sameTab: true  to open in the same tab; the 2nd+ buttons are outlined.
      *
-     *   highlight      Optional. A short tag such as 'Don’t Miss'. The card gets that ribbon and a soft white glow
+     *   highlight      Optional. A short tag such as 'Get Tix'. The card gets that ribbon and a soft white glow
      *                  so it stands out from the rest. Keep it to a word or two. Remove the line to turn it off.
      *   lockUntilDay   Optional. true = keep this card locked until midnight (Mountain) on its own date.
      *                  Remove the line to open the card right away.
@@ -186,6 +186,7 @@
         buttons: [{ label: 'Event Details', url: '' }]           // TODO: event link
       },
       { // 4 days to go · Mon, Dec 14
+        highlight: 'Get Tix',
         title: 'The Cut Movie Night',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/ELBtAMTsImIY4u5lykfkuSAdlHRROiQxVRxpFCPb.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/zhmp4BnjiOiUSrTGehut8VGTy174dIyL5H2TXQZs.jpg', alt: 'The Cut: BYU vs. Notre Dame' },
@@ -208,7 +209,7 @@
         buttons: [{ label: 'Vote Now', url: '' }]                // TODO: voting link
       },
       { // 2 days to go · Wed, Dec 16
-        highlight: 'Don’t Miss',
+        highlight: 'Get Tix',
         title: 'Fan Fest',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/BX815c1Pb7e8qZvzvT9R92Hj7dhvb12vRmXj4DyN.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/SZYov0zpg0JBaz0MG2BYdtLxV36eealOH8rK6ZDm.jpg', alt: 'BYU fans gathered at a fan fest' },
@@ -225,6 +226,7 @@
         buttons: [{ label: 'Get Tickets', url: '' }]             // TODO: ticket link
       },
       { // 1 day to go · Thu, Dec 17 (hype video + facility tour, combined now that Gameday is Fri, Dec 18)
+        highlight: 'Get Tix',
         title: 'Hype Video + Facility Tour',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/zVnbrGyFgYjsAT4zlazDTufAAddqbzmRc1HkfLBz.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/0LciFOBqAvLESDOIB9RMEZ4pHxqBFnTEd3aI78S6.jpg', alt: 'Inside the BYU football facility' },
