@@ -9,7 +9,8 @@
  * PREVIEW HELPERS (while CONFIG.allowPreviewParams is true)
  *   ?cfpDate=2026-12-11   pretend today is that date
  *   ?cfpPreview=all       unlock every card
- *   #day-5 / #gameday     jump straight to (and open) the card showing that number
+ *   #day-5 / #gameday     jump straight to (and open) the card showing that number. In the CMS iframe, put it on the
+ *                         host page's own address; iframe-helper.js passes it in.
  */
 (function () {
   'use strict';
@@ -801,6 +802,7 @@
         if (e.source !== window.parent || !e.data) return;
         if (e.data.type === 'cfp12:close') closeDay();
         if (e.data.type === 'cfp12:ping') reportHeight(); // the helper loaded after our first report: send the height again
+        if (e.data.type === 'cfp12:open') fromParent(e.data.hash); // the host page's own #day-5 / #gameday link
       });
     }
   }
@@ -1091,13 +1093,32 @@
   }
 
   /* ---------- deep links: #day-5, #gameday ---------- */
+  function dayFromHash(hash) {
+    var m = /^#(?:day-?(\d{1,2})|(gameday))$/i.exec(hash || '');
+    if (!m) return null;
+    return (m[2] ? DAYS[total - 1] : DAYS.filter(function (x) { return !x.isGD && x.n === +m[1]; })[0]) || null;
+  }
   function fromHash() {
-    var m = /^#(?:day-?(\d{1,2})|(gameday))$/i.exec(window.location.hash || '');
-    if (!m) return;
-    var d = m[2] ? DAYS[total - 1] : DAYS.filter(function (x) { return !x.isGD && x.n === +m[1]; })[0];
+    var d = dayFromHash(window.location.hash);
     if (!d) return;
     d.card.scrollIntoView({ block: 'center' });
     setTimeout(function () { if (d.state === 'locked') nudge(d); else openDay(d); }, 900);
+  }
+  // In an iframe the link is on the host page's address, which this document cannot see. The helper script
+  // passes it in, and scrolls the host page to whatever we ask it to show: first the card, then the opened card.
+  function askShow(top, height) {
+    try { window.parent.postMessage({ type: 'cfp12:show', top: top, height: height }, '*'); } catch (e) {}
+  }
+  function fromParent(hash) {
+    var d = dayFromHash(typeof hash === 'string' ? hash : '');
+    if (!d || activeDay || busy) return;
+    var r = d.card.getBoundingClientRect();
+    askShow(r.top + window.pageYOffset, r.height);
+    setTimeout(function () {
+      if (d.state === 'locked') { nudge(d); return; }
+      openDay(d);
+      if (activeDay === d) askShow(parseFloat(flip.style.marginTop) || 0, flip.offsetHeight);
+    }, 700);
   }
 
   /* ---------- keep the big Gameday word clear of the helmet tab ----------
