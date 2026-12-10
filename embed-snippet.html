@@ -94,6 +94,7 @@
      *                 { type: 'vimeo',   src: 'https://vimeo.com/123456789' }
      *                 { type: 'embed',   src: 'https://…' }   (any iframe-able URL)
      *               Add  aspect: '1/1' | '4/5' | '9/16' | 'auto'  to change the shape (default 16/9).
+     *               Add  sprite: true  for small pixel art: shown whole and crisp on a blue panel, not cropped.
      *   text        Optional. HTML allowed (<p>, <strong>, <a>, <ul>…)
      *   sections    Optional. Extra blocks under the text, for a day with more than one thing:
      *                 [{ title: 'Second headline', media: { … }, text: '<p>…</p>' }, …]   (each part is optional)
@@ -150,12 +151,12 @@
         text: '<p>Fly your BYU flag, turn your house lights blue and rep the Y at home!</p>'
       },
       { // 8 days to go · Thu, Dec 10
-        lockUntilDay: true,
-        title: 'Swig + Crumbl Drop',
+        title: 'Cosmo’s Rocket Run',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/mqKvXYhwa2JKjrq1rp0glSGD3ODGZDMZFhl0TLhT.png',
-        media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/AvVczIjFAwtdf1r0wvsCmOs3Iburpvk4RPZnh0nD.jpg', alt: 'A box of Crumbl cookies' },
-        text: '<p>Game week tastes better. A Playoff drink at Swig and a Playoff cookie at Crumbl drop {date}.</p>',
-        buttons: [{ label: 'See the Details', url: '' }]         // TODO: partner details link
+        media: { type: 'image', sprite: true, src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/uNrMPpA28TBHko6txWUPfbGRbJr0jCb3IgwC9qZW.png', alt: 'Rocket Cosmo' },
+        text: '<p>Play Cosmo’s Rocket Run and chase a high score.</p>' +
+              '<p>The top scores this week will win a commemorative CFP football.</p>',
+        buttons: [{ label: 'Play Now', url: 'https://byufansplay.com/games/cosmo-rocket-run/?gameId=5Tt0KDW0k3XyBGxSbIgB' }]
       },
       { // 7 days to go · Fri, Dec 11
         lockUntilDay: true,
@@ -470,6 +471,8 @@
 .media>img{object-fit:cover}
 .media>video{object-fit:contain;background:#000}
 .media.is-auto{aspect-ratio:auto}
+.media.is-sprite{background:radial-gradient(circle at 50% 62%,${ROYAL},${NAVY} 78%)}
+.media.is-sprite>img{box-sizing:border-box;padding:3.5% 0;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
 .media.is-auto>img{position:static;height:auto;max-height:62vh;object-fit:contain}
 .mph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;
   font-family:${F_DISPLAY};font-weight:700;font-size:13px;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;
@@ -812,6 +815,7 @@
     var type = m.type || 'image';
     var box = h('div', { class: 'media' });
     if (m.aspect === 'auto') box.classList.add('is-auto');
+    if (m.sprite) box.classList.add('is-sprite');
     else if (m.aspect) box.style.aspectRatio = String(m.aspect).replace(':', ' / ');
     var allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
 
