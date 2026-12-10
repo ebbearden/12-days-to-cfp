@@ -150,7 +150,7 @@
       { // 8 days to go · Thu, Dec 10
         title: 'Cosmo’s Rocket Run',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/mqKvXYhwa2JKjrq1rp0glSGD3ODGZDMZFhl0TLhT.png',
-        media: { type: 'image', sprite: true, src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/uNrMPpA28TBHko6txWUPfbGRbJr0jCb3IgwC9qZW.png', alt: 'Rocket Cosmo' },
+        media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/10/AD2Daw4dTzcTNmlwRmvbAIM46bwrr05cUhca18PB.jpg', alt: 'A commemorative College Football Playoff football with BYU markings' },
         text: '<p>Play Cosmo’s Rocket Run and chase a high score.</p>' +
               '<p>The top scores this week will win a commemorative CFP football.</p>',
         buttons: [{ label: 'Play Now', url: 'https://byufansplay.com/games/cosmo-rocket-run/?gameId=5Tt0KDW0k3XyBGxSbIgB' }]
