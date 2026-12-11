@@ -51,6 +51,7 @@
 
     // Which cards are locked:
     //   - Any card with  lockUntilDay: true  (see the cards below) stays locked until midnight on its own date.
+    //   - Any card with  locked: true  stays locked, whatever the date, until that line is removed.
     //   - lockFutureDays: true would ALSO lock every other card until unlockDaysAhead days before its date
     //     (and Gameday until gameday). Leave it false to keep all the other cards open from the start.
     lockFutureDays: false,
@@ -120,6 +121,8 @@
      *                  so it stands out from the rest. Keep it to a word or two. Remove the line to turn it off.
      *   lockUntilDay   Optional. true = keep this card locked until midnight (Mountain) on its own date.
      *                  Remove the line to open the card right away.
+     *   locked         Optional. true = keep this card locked, whatever the date, until this line is removed.
+     *                  A tap on it says "Unlocks soon".
      * A button with an empty url stays hidden until you add its link.
      * Cards can be opened before their date, so avoid "today" / "tonight" in the text. Use these instead:
      *   {date} becomes the card's date, e.g. "Wednesday, December 16";  {day} becomes "Wednesday".
@@ -174,7 +177,7 @@
         buttons: [{ label: 'Play Now', url: 'https://byufansplay.com/games/cosmo-rocket-run/?gameId=5Tt0KDW0k3XyBGxSbIgB' }]
       },
       { // 7 days to go · Fri, Dec 11
-        lockUntilDay: true,
+        locked: true,                                             // held shut by hand: remove this line to unlock
         title: 'Luminaria',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/fAzqUNoUBhsUMN6iMHOTicLBprimmH2yvJSA5ouB.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/0u0qIQ5BR3RCDWmOzXmkIAm9qSifKE9bQEkMUV4U.jpg', alt: 'Luminaria: Experience the Light' },
@@ -598,13 +601,15 @@
     d.unlock = toYMD(ut);
     d.unlockShort = WD[ut.getUTCDay()] + ', ' + MO[ut.getUTCMonth()] + ' ' + ut.getUTCDate();
     d.unlockLong = WD_LONG[ut.getUTCDay()] + ', ' + MO_LONG[ut.getUTCMonth()] + ' ' + ut.getUTCDate();
+    d.held = !!cfg.locked;          // locked by hand: no date opens it
+    if (d.held) { d.locks = true; d.unlockShort = 'Soon'; d.unlockLong = 'soon'; }
     Object.keys(cfg).forEach(function (k) { if (!(k in d) || k === 'date') d[k] = k === 'date' ? d.date : cfg[k]; });
     return d;
   });
 
   var today = todayYMD();
   function stateOf(d) {
-    if (d.locks && !previewAll && d.unlock > today) return 'locked';
+    if (d.locks && !previewAll && (d.held || d.unlock > today)) return 'locked';
     return d.date === today ? 'today' : 'open';
   }
   function statusText() {
