@@ -160,12 +160,11 @@
         buttons: [{ label: 'Play Now', url: 'https://byufansplay.com/games/cosmo-rocket-run/?gameId=5Tt0KDW0k3XyBGxSbIgB' }]
       },
       { // 7 days to go · Fri, Dec 11
-        locked: true,                                             // held shut by hand: remove this line to unlock
         title: 'Luminaria',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/fAzqUNoUBhsUMN6iMHOTicLBprimmH2yvJSA5ouB.png',
-        media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/0u0qIQ5BR3RCDWmOzXmkIAm9qSifKE9bQEkMUV4U.jpg', alt: 'Luminaria: Experience the Light' },
-        text: '<p>The countdown lights up Luminaria on {date}. Bundle up, wear your blue and look for BYU among the lights.</p>',
-        buttons: [{ label: 'Event Details', url: '' }]           // TODO: event link
+        media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/11/TikmiN375o7St769y5YecGryfRQ9eGllXzyNNDPg.jpg', alt: 'Luminaria at Thanksgiving Point: rows of glowing blue and white lights leading up a hillside to a lit tree' },
+        text: '<p>Come celebrate with BYU fans at Luminaria at Thanksgiving Point as the grand light spectacular puts on Cougar blue and white just in time for next Friday night’s playoff game!</p>',
+        buttons: [{ label: 'Event Details', url: 'https://thanksgivingpoint.org/events/luminaria/' }]
       },
       { // 6 days to go · Sat, Dec 12
         title: 'Cosmo Parade',
