@@ -78,7 +78,7 @@
     /* ---------------------------------------------------------------------
      * THE 13 CARDS (in date order: first day … the day before the game, then Gameday)
      *
-     * Every opened card follows one layout: image up top, then the text, then the buttons.
+     * Every opened card follows one layout: image up top, then the title, the buttons, and the text.
      * For a video, put a still image up top and add a button that links to it on YouTube.
      *
      *   title       Headline shown when the card is opened
@@ -498,7 +498,8 @@
 .sec{margin-top:22px;padding-top:20px;border-top:1px solid #dfe3e8}
 .ttl2{margin:0 0 12px;font-family:${F_DISPLAY};font-stretch:condensed;font-weight:900;font-size:clamp(22px,5.8vw,28px);line-height:1;text-transform:uppercase;color:${NAVY}}
 .sec .media{margin:0 0 14px;border-radius:10px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 18px}
+.btns:last-child{margin-bottom:0}
 .btn{flex:1 1 190px;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border:2px solid ${ROYAL};border-radius:8px;background:${ROYAL};color:#fff;
   font-family:${F_DISPLAY};font-weight:800;font-size:16px;line-height:1.1;letter-spacing:.13em;text-align:center;text-decoration:none;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
 .btn:hover{background:${NAVY};border-color:${NAVY}}
@@ -870,6 +871,7 @@
     back.appendChild(h('div', { class: 'body' }, [
       h('p', { class: 'kick', text: d.name + ' · ' + d.short }),
       h('h3', { class: 'ttl', id: 'cfp12-ttl', text: d.title || d.name }),
+      btns.length ? h('div', { class: 'btns' }, btns) : null,   // right under the title, so nobody scrolls to find them
       d.text ? h('div', { class: 'txt', html: tokens(d.text, d) }) : null
     ].concat((d.sections || []).map(function (sec) {
       return h('section', { class: 'sec' }, [
@@ -877,7 +879,7 @@
         buildMedia(sec.media, sec.title || d.title),
         sec.text ? h('div', { class: 'txt', html: tokens(sec.text, d) }) : null
       ]);
-    }), [btns.length ? h('div', { class: 'btns' }, btns) : null])));
+    }))));
   }
 
   /* The card lifts off the grid, flips edge-on, and lands as the content panel.
