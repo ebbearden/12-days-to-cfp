@@ -370,7 +370,7 @@
 /* ---------- card ---------- */
 .card{-webkit-appearance:none;appearance:none;position:relative;display:block;width:100%;aspect-ratio:5 / 7;margin:0;padding:0;border:0;border-radius:calc(var(--u)*7.5);overflow:hidden;
   background:#fff;color:#fff;font:inherit;font-family:${F_DISPLAY};font-stretch:condensed;text-align:left;text-transform:uppercase;cursor:pointer;
-  box-shadow:0 8px 20px rgba(0,0,0,.36);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;
+  box-shadow:0 8px 20px rgba(0,0,0,.36);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,filter .28s;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .card:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .card:active{transform:scale(.97)}
@@ -419,8 +419,15 @@
 .is-locked .idx,.is-locked .flag{background:${SILVER};color:${NAVY}}
 .card.is-feat.is-locked{animation:none}
 .is-locked .art{filter:saturate(.55) brightness(.74)}
-.card.is-today{animation:pulse 2.4s ease-in-out infinite}
+.card.is-today{z-index:1;transform:scale(1.045);animation:pulse 2.4s ease-in-out infinite}
+.card.is-today:active{transform:scale(1.01)}
+@media (hover:hover){.card.is-today:hover{transform:scale(1.045) translateY(-6px) rotate(-1.2deg)}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 3px #fff,0 0 0 0 rgba(255,255,255,.4),0 10px 28px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 3px #fff,0 0 26px 7px rgba(255,255,255,.5),0 10px 28px rgba(0,0,0,.4)}}
+/* days already gone by: greyed back so today stands out; colour returns on hover or keyboard focus, and they still open */
+.card.is-past{filter:grayscale(1) brightness(.58);box-shadow:0 3px 8px rgba(0,0,0,.28);animation:none}
+.is-past .flag{display:none}
+.card.is-past:focus-visible{filter:none}
+@media (hover:hover){.card.is-past:hover{filter:none}}
 .card.is-lifted{visibility:hidden}
 
 .msg{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4);padding:calc(var(--u)*6);
@@ -593,7 +600,9 @@
   var today = todayYMD();
   function stateOf(d) {
     if (d.locks && !previewAll && (d.held || d.unlock > today)) return 'locked';
-    return d.date === today ? 'today' : 'open';
+    if (d.date === today) return 'today';
+    // Days already gone by are greyed back while the countdown is still running; once the game is over nothing is greyed.
+    return d.date < today && today <= DAYS[total - 1].date ? 'past' : 'open';
   }
   function statusText() {
     var first = DAYS[0], last = DAYS[total - 1];
@@ -742,10 +751,11 @@
       d.state = stateOf(d);
       d.card.classList.toggle('is-locked', d.state === 'locked');
       d.card.classList.toggle('is-today', d.state === 'today');
+      d.card.classList.toggle('is-past', d.state === 'past');
       d.card.setAttribute('aria-disabled', d.state === 'locked' ? 'true' : 'false');
       d.card.setAttribute('aria-label', d.name + ', ' + d.long + '. ' + (d.state === 'locked'
         ? 'Locked. Opens ' + d.unlockLong + '.'
-        : (d.title ? d.title + (/[.!?]$/.test(d.title) ? ' ' : '. ') : '') + (d.highlight ? d.highlight + '. ' : '') + (d.state === 'today' ? 'Unlocked today. ' : '') + 'Open card.'));
+        : (d.title ? d.title + (/[.!?]$/.test(d.title) ? ' ' : '. ') : '') + (d.highlight && d.state !== 'past' ? d.highlight + '. ' : '') + (d.state === 'past' ? 'Past day. ' : '') + (d.state === 'today' ? 'Unlocked today. ' : '') + 'Open card.'));
     });
     statusEl.textContent = statusText();
     if (noteEl) noteEl.hidden = !DAYS.some(function (d) { return d.state === 'locked'; });
