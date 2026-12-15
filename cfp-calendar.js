@@ -193,7 +193,6 @@
         buttons: [{ label: 'Get Directions', url: 'https://www.google.com/maps/search/?api=1&query=1450+S+800+E%2C+Orem%2C+UT+84097' }]
       },
       { // 4 days to go · Mon, Dec 14
-        highlight: 'Get Tix',
         title: 'The Cut Movie Night',
         cardImage: 'https://storage.googleapis.com/byucougars-prod/2026/12/04/ELBtAMTsImIY4u5lykfkuSAdlHRROiQxVRxpFCPb.png',
         media: { type: 'image', src: 'https://storage.googleapis.com/byucougars-prod/2026/12/07/zhmp4BnjiOiUSrTGehut8VGTy174dIyL5H2TXQZs.jpg', alt: 'The Cut: BYU vs. Notre Dame' },
